@@ -1,36 +1,42 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 
-const App=()=>{
-  const [friend, SetFriend]=useState(['Alex', 'John', 'Alice']);
-  const [input, setInput]=useState("");
-  
-  const removeFriend=()=>SetFriend(friend.filter((f)=>f!=='John'))
-  const updateFriend=()=>SetFriend(friend.map(f=> f==='Alex' ? 'Alex Smith':f));
-  const handleinputchange=(e)=>{
-    setInput(e.target.value)
+const App = () => {
+  const [movie, setMovie] = useState({
+    title: "Equalizer 3",
+    rating: 7,
+  });
 
-  }
-  const addFriend=()=>{
-    if(input.trim()!==''){
-      SetFriend([...friend,input]);
-      setInput('');
-    }
+  const [newRating, setNewRating] = useState(""); // default is empty string
 
-  }
+  // update temp rating from input field
+  const handleInputChange = (e) => {
+    setNewRating(e.target.value);
+  };
+
+  // update actual movie rating when button is clicked
+  const changeRating = () => {
+    setMovie({
+      ...movie,
+      rating: newRating,
+    });
+    setNewRating(""); // optionally clear input after submission
+  };
+
   return (
-    <>
-      {friend.map((f)=>(
-        <li key={Math.random()}>{f} </li>
-      ))}
-      <input type="text" onChange={handleinputchange} value={input}/>
-      
-      <button onClick={addFriend}>addOneFriend</button>
-      <button onClick={removeFriend}>removeFriend</button>
-      <button onClick={updateFriend}>updateFriend</button>
-    </>
-  )
+    <section>
+      <h1>Movie Title: {movie.title}</h1>
+      <h3>Rating: {movie.rating}</h3>
 
+      <input
+        type="text"
+        onChange={handleInputChange}
+        value={newRating}
+        placeholder="Enter new rating"
+      />
 
+      <button onClick={changeRating}>Change Rating</button>
+    </section>
+  );
+};
 
-}
 export default App;
