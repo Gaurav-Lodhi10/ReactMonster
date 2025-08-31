@@ -1,41 +1,55 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 const App = () => {
-  const [movie, setMovie] = useState({
-    title: "Equalizer 3",
-    rating: 7,
-  });
+  const [movies, setMovies] = useState([
+    { id: 1, name: "Gaurav ki life", rating: 10 },
+    { id: 2, name: "Gaurav ki love-life", rating: 10 },
+  ]);
 
-  const [newRating, setNewRating] = useState(""); // default is empty string
+  // temporary ratings for inputs
+  const [tempRatings, setTempRatings] = useState({});
 
-  // update temp rating from input field
-  const handleInputChange = (e) => {
-    setNewRating(e.target.value);
+  const handleChange = (e, id) => {
+    setTempRatings({
+      ...tempRatings,
+      [id]: e.target.value,
+    });
   };
 
-  // update actual movie rating when button is clicked
-  const changeRating = () => {
-    setMovie({
-      ...movie,
-      rating: newRating,
+  const applyRating = (id) => {
+    setMovies(
+      movies.map((m) =>
+        m.id === id
+          ? { ...m, rating: Number(tempRatings[id] ?? m.rating) }
+          : m
+      )
+    );
+
+    // optionally clear temp rating after apply
+    setTempRatings((prev) => {
+      const copy = { ...prev };
+      delete copy[id];
+      return copy;
     });
-    setNewRating(""); // optionally clear input after submission
   };
 
   return (
-    <section>
-      <h1>Movie Title: {movie.title}</h1>
-      <h3>Rating: {movie.rating}</h3>
+    <>
+      {movies.map((m) => (
+        <li key={m.id}>
+          <h1>Movie: {m.name}</h1>
+          <h1>Rating: {m.rating}</h1>
 
-      <input
-        type="text"
-        onChange={handleInputChange}
-        value={newRating}
-        placeholder="Enter new rating"
-      />
+          <input
+            type="number"
+            value={tempRatings[m.id] ?? m.rating}
+            onChange={(e) => handleChange(e, m.id)}
+          />
 
-      <button onClick={changeRating}>Change Rating</button>
-    </section>
+          <button onClick={() => applyRating(m.id)}>Apply</button>
+        </li>
+      ))}
+    </>
   );
 };
 
